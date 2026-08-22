@@ -1,3 +1,12 @@
+## 18. Version History
+
+| Version | Description |
+|---------|-------------|
+| Version 1.0 | Initial Sunrise Dental Clinic system uploaded to GitHub |
+| Version 1.1 | Project README and documentation improved |
+| Version 1.2 | Further project updates and improvements will be recorded using Git commits |
+
+Git commit history is maintained to demonstrate the development and version-control process.
 # Sunrise Dental Clinic — Appointment & Patient Management System
 
 ## 1. Project Overview
