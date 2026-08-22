@@ -1,63 +1,145 @@
 # Sunrise Dental Clinic — Appointment & Patient Management System
 
-Menu-driven Java web application for **Sunrise Dental Clinic, Colombo**. Staff can log in, register appointments, search patient records, calculate bills, and print receipts.
+## 1. Project Overview
 
-The system uses **MySQL (XAMPP)** for data storage. The user interface is developed using **HTML, CSS, and JavaScript**, while the backend uses **Java Servlets, DAO, and JDBC**. The project is built with **Maven** and developed using **IntelliJ IDEA**.
+The **Sunrise Dental Clinic Appointment and Patient Management System** is a Java-based web application developed to support the daily activities of a dental clinic.
 
-## What the System Does
+The system allows authorized staff members to manage patient appointments, search appointment information, manage dentists and treatments, calculate bills, and securely access the system.
 
-The Sunrise Dental Clinic system provides the following main functions:
+The application uses **Java Servlets, JDBC and DAO architecture** for the backend, **HTML, CSS and JavaScript** for the frontend, and **MySQL** for database management.
 
-1. **User Authentication** — username and password authentication for authorized staff.
-2. **Register New Appointment** — records patient details, dentist, treatment, appointment date and time.
-3. **Display Appointment Details** — searches appointment information using the appointment number.
-4. **Calculate and Print Bill** — calculates consultation and treatment charges and provides a printable receipt.
-5. **Help Section** — provides instructions for staff members.
-6. **Logout** — safely ends the current user session.
+The project is developed using **IntelliJ IDEA** and **Maven**.
 
-### Additional Features
+---
 
-- Dashboard statistics
-- Double-booking prevention
-- Appointment cancellation
-- Audit logging
-- Sri Lankan telephone number validation
-- Role-based access control
-- Password protection
-- Appointment status management
+## 2. Main Features
 
-## Default Staff Accounts
+The system provides the following main functions:
 
-| Username | Password | Role |
-|----------|----------|------|
-| `admin` | `Admin@123` | ADMIN |
-| `staff` | `Staff@123` | STAFF |
+1. **User Authentication**
+    - Secure username and password login
+    - Role-based access control
+    - Session management
 
-> For security reasons, default credentials should be changed before production deployment.
+2. **Appointment Management**
+    - Register new appointments
+    - Store patient information
+    - Select dentist and treatment
+    - Record appointment date and time
+    - Prevent double booking
+    - Cancel appointments
 
-## Software Requirements
+3. **Appointment Search**
+    - Search appointments using appointment number
+    - Display appointment details
 
-The following software is required to run the project:
+4. **Billing**
+    - Calculate consultation charges
+    - Calculate treatment charges
+    - Generate total bill
+    - Display printable billing information
 
-- JDK 17 or newer
-- IntelliJ IDEA Community or Ultimate Edition
-- Apache Maven
-- XAMPP
-- MySQL
-- Modern web browser
+5. **Dashboard**
+    - Display system statistics
+    - Provide access to major system functions
 
-The project uses Maven for dependency management and build configuration.
+6. **Security**
+    - Authentication
+    - Authorization
+    - Protected system functions
+    - Password handling
+    - Session management
 
-## Database Setup
+7. **Validation**
+    - Required field validation
+    - Appointment validation
+    - Telephone number validation
+    - Duplicate appointment prevention
 
-The system uses **MySQL** as its database.
+8. **Audit Logging**
+    - Records important system activities
 
-### Steps
+9. **Help Section**
+    - Provides instructions for system users
 
-1. Open the XAMPP Control Panel.
-2. Start **Apache** and **MySQL**.
-3. Open phpMyAdmin.
-4. Create/import the required database using:
+10. **Logout**
+- Safely terminates the current user session
+
+---
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Java | Backend application development |
+| Java Servlets | Web request processing |
+| JDBC | Database connectivity |
+| MySQL | Database management |
+| HTML | Web page structure |
+| CSS | User interface styling |
+| JavaScript | Client-side functionality |
+| Maven | Project and dependency management |
+| IntelliJ IDEA | Development environment |
+| XAMPP | Local MySQL environment |
+| Git | Version control |
+| GitHub | Source-code repository |
+
+---
+
+## 4. System Architecture
+
+The application follows a structured architecture consisting of:
+
+- **Model Layer**
+- **DAO Layer**
+- **Servlet Layer**
+- **Filter Layer**
+- **Utility Layer**
+- **Web Interface**
+- **Database Layer**
+
+### Main Structure
 
 ```text
-database/sunrise_dental.sql
+Sunrise Dental Clinic
+│
+├── Model
+│   ├── User
+│   ├── Appointment
+│   ├── Dentist
+│   ├── Treatment
+│   └── Bill
+│
+├── DAO
+│   ├── UserDAO
+│   ├── AppointmentDAO
+│   ├── DentistDAO
+│   ├── TreatmentDAO
+│   ├── BillDAO
+│   └── DBConnection
+│
+├── Servlets
+│   ├── LoginServlet
+│   ├── LogoutServlet
+│   ├── AppointmentServlet
+│   ├── DashboardServlet
+│   ├── DentistServlet
+│   ├── TreatmentServlet
+│   └── BillServlet
+│
+├── Filter
+│   └── AuthFilter
+│
+├── Utilities
+│   ├── PasswordUtil
+│   ├── ValidationUtil
+│   ├── JsonResponse
+│   └── AuditLog
+│
+└── Web Interface
+    ├── index.html
+    ├── dashboard.html
+    ├── register.html
+    ├── search.html
+    ├── bill.html
+    └── help.html
