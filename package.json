@@ -1,0 +1,16 @@
+{
+  "name": "sunrise-dental-clinic",
+  "version": "1.0.0",
+  "description": "Menu-driven Java web application for Sunrise Dental Clinic, Colombo. Staff log in, register appointments, search records, calculate bills, and print receipts. Patient data is stored in MySQL (XAMPP). The UI is HTML, CSS, and JavaScript. The backend is Java Servlets + DAO + JDBC, built with Maven for IntelliJ IDEA.",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.11"
+  }
+}
