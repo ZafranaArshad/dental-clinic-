@@ -1,81 +1,63 @@
 # Sunrise Dental Clinic — Appointment & Patient Management System
 
-Menu-driven Java web application for **Sunrise Dental Clinic, Colombo**. Staff log in, register appointments, search records, calculate bills, and print receipts. Patient data is stored in **MySQL (XAMPP)**. The UI is HTML, CSS, and JavaScript. The backend is Java Servlets + DAO + JDBC, built with **Maven** for **IntelliJ IDEA**.
+Menu-driven Java web application for **Sunrise Dental Clinic, Colombo**. Staff can log in, register appointments, search patient records, calculate bills, and print receipts.
 
-## What the system does
+The system uses **MySQL (XAMPP)** for data storage. The user interface is developed using **HTML, CSS, and JavaScript**, while the backend uses **Java Servlets, DAO, and JDBC**. The project is built with **Maven** and developed using **IntelliJ IDEA**.
 
-1. **User Authentication** — username and password; only authorized staff
-2. **Register New Appointment** — auto unique number, patient details, dentist, treatment, date/time
-3. **Display Appointment Details** — search by appointment number
-4. **Calculate and Print Bill** — consultation fee + treatment cost, printable receipt
-5. **Help Section** — step-by-step staff instructions
-6. **Exit System** — safe logout
+## What the System Does
 
-Extra features: dashboard statistics, double-booking prevention, appointment cancellation, audit log text file, Sri Lankan phone validation.
+The Sunrise Dental Clinic system provides the following main functions:
 
-## Default staff accounts
+1. **User Authentication** — username and password authentication for authorized staff.
+2. **Register New Appointment** — records patient details, dentist, treatment, appointment date and time.
+3. **Display Appointment Details** — searches appointment information using the appointment number.
+4. **Calculate and Print Bill** — calculates consultation and treatment charges and provides a printable receipt.
+5. **Help Section** — provides instructions for staff members.
+6. **Logout** — safely ends the current user session.
 
-| Username | Password   | Role  |
-|----------|------------|-------|
-| `admin`  | `Admin@123` | ADMIN |
-| `staff`  | `Staff@123` | STAFF |
+### Additional Features
 
-## Software you need
+- Dashboard statistics
+- Double-booking prevention
+- Appointment cancellation
+- Audit logging
+- Sri Lankan telephone number validation
+- Role-based access control
+- Password protection
+- Appointment status management
+
+## Default Staff Accounts
+
+| Username | Password | Role |
+|----------|----------|------|
+| `admin` | `Admin@123` | ADMIN |
+| `staff` | `Staff@123` | STAFF |
+
+> For security reasons, default credentials should be changed before production deployment.
+
+## Software Requirements
+
+The following software is required to run the project:
 
 - JDK 17 or newer
-- IntelliJ IDEA (Community or Ultimate)
-- Apache Maven (bundled with IntelliJ is enough)
-- XAMPP (MySQL + phpMyAdmin)
+- IntelliJ IDEA Community or Ultimate Edition
+- Apache Maven
+- XAMPP
+- MySQL
+- Modern web browser
 
-You do **not** need a separate Tomcat install to run the project. `SunriseDentalApp` starts an embedded Tomcat when you click Run.
+The project uses Maven for dependency management and build configuration.
 
-## Quick start in IntelliJ
+## Database Setup
 
-## Quick start in IntelliJ
+The system uses **MySQL** as its database.
 
-If you see **Could not find or load main class**, IntelliJ ran Java without the Maven classpath. Open the folder that contains `pom.xml`, reload Maven, then use the run configuration **Run Sunrise Dental Clinic** (Maven `compile exec:java`). Or double-click `run.bat`.
+### Steps
 
-1. Import `database/sunrise_dental.sql` in phpMyAdmin (start MySQL in XAMPP).
-2. **File → Open** the `sunrise-dental-clinic` folder (the one with `pom.xml`).
-3. Maven tool window → Reload. Set Project SDK to **21** (or 17+).
-4. **Build → Rebuild Project**.
-5. Run configuration: **Run Sunrise Dental Clinic**.
-6. Browser: `http://localhost:8080/`  
-   Login: `admin` / `Admin@123`
+1. Open the XAMPP Control Panel.
+2. Start **Apache** and **MySQL**.
+3. Open phpMyAdmin.
+4. Create/import the required database using:
 
-## Project structure
-
-```
-sunrise-dental-clinic/
-├── pom.xml
-├── database/sunrise_dental.sql
-├── INTELLIJ_SETUP.md          ← create packages/files in IntelliJ, Tomcat, XAMPP
-├── src/main/java/com/sunrisedental/
-│   ├── SunriseDentalApp.java  ← click Run on this file
-│   ├── model/                 User, Appointment, Dentist, Treatment, Bill
-│   ├── dao/                   DBConnection + DAO classes
-│   ├── servlet/               REST-style JSON APIs
-│   ├── filter/                AuthFilter (blocks guests)
-│   └── util/                  Password, JSON, validation, audit log
-└── src/main/webapp/
-    ├── index.html             Login
-    ├── dashboard.html
-    ├── register.html
-    ├── search.html
-    ├── bill.html
-    ├── help.html
-    ├── css/style.css
-    └── js/                    Frontend API calls
-```
-
-## Bill formula
-
-- Consultation fee: **LKR 2,500** (waived when the treatment itself is Consultation)
-- Treatment cost: taken from the `treatments` table
-- **Total = consultation fee + treatment cost**
-
-Appointment numbers look like `SDC-20260820-001`.
-
-## If MySQL login fails
-
-XAMPP default is user `root` with an **empty** password. If you set a password in phpMyAdmin, put it in `db.properties`. Start **Apache** and **MySQL** in the XAMPP control panel before running Tomcat.
+```text
+database/sunrise_dental.sql
